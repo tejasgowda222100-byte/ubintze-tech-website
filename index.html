@@ -1,18 +1,892 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="pJ92RYv9mqzBX_HJ0dnvTn90AD-Pa6qRePY0f86MpgM" />
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="UBINTZE TECH builds useful technology experiences. Discover JESSY AI, our conversational AI project.">
-  <title>UBINTZE TECH | Build Beyond the Expected</title><link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>UBINTZE TECHNOLOGIES | Build Beyond the Expected</title>
+
+  <meta name="description" content="UBINTZE TECHNOLOGIES builds innovative digital experiences, AI solutions and technology products. Discover JESSY AI.">
+  <meta name="author" content="UBINTZE TECHNOLOGIES">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070b16">
+
+  <link rel="canonical" href="https://tejasgowda222100-byte.github.io/ubintze-tech-website/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UBINTZE TECHNOLOGIES">
+  <meta property="og:description" content="Build Beyond the Expected. Explore technology, AI and JESSY AI.">
+  <meta property="og:url" content="https://tejasgowda222100-byte.github.io/ubintze-tech-website/">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Organization and website structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tejasgowda222100-byte.github.io/ubintze-tech-website/#organization",
+        "name": "UBINTZE TECHNOLOGIES",
+        "url": "https://tejasgowda222100-byte.github.io/ubintze-tech-website/",
+        "description": "UBINTZE TECHNOLOGIES develops digital experiences and technology products.",
+        "brand": {
+          "@type": "Brand",
+          "name": "JESSY AI",
+          "url": "https://jesssy-ai.vercel.app/"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "TEJAS GOWDA C."
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://tejasgowda222100-byte.github.io/ubintze-tech-website/#website",
+        "url": "https://tejasgowda222100-byte.github.io/ubintze-tech-website/",
+        "name": "UBINTZE TECHNOLOGIES",
+        "publisher": {
+          "@id": "https://tejasgowda222100-byte.github.io/ubintze-tech-website/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "JESSY AI",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://jesssy-ai.vercel.app/",
+        "description": "An AI assistant for learning, coding, technology and multilingual conversations.",
+        "publisher": {
+          "@id": "https://tejasgowda222100-byte.github.io/ubintze-tech-website/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070b16;
+      --surface: #10192b;
+      --cyan: #38e8ff;
+      --purple: #9b79ff;
+      --white: #f4f7ff;
+      --muted: #a1adc2;
+      --border: rgba(255,255,255,.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7,11,22,.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      min-height: 78px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .navigation a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .navigation a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-cta {
+      padding: 10px 20px;
+      border: 1px solid var(--cyan);
+      border-radius: 30px;
+      color: var(--cyan) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: white;
+      border-radius: 10px;
+      padding: 8px 13px;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .hero {
+      min-height: 720px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 35%, rgba(89,65,200,.23), transparent 40%),
+        radial-gradient(ellipse at 15% 80%, rgba(0,195,255,.12), transparent 35%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 12px;
+      letter-spacing: 4px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: 1.06;
+      letter-spacing: -4px;
+      font-weight: 900;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 28px 0;
+      font-size: 18px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 25px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .button:hover {
+      transform: translateY(-4px);
+    }
+
+    .button-primary {
+      color: #06101a;
+      background: linear-gradient(110deg, var(--cyan), #91dfff);
+      box-shadow: 0 0 30px rgba(56,232,255,.18);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+    }
+
+    .hero-orb {
+      position: absolute;
+      right: 5%;
+      top: 22%;
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      border: 1px solid rgba(56,232,255,.35);
+      box-shadow:
+        0 0 80px rgba(56,232,255,.12),
+        inset 0 0 80px rgba(155,121,255,.15);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .hero-orb::before,
+    .hero-orb::after {
+      content: "";
+      position: absolute;
+      inset: 25px;
+      border: 1px solid rgba(155,121,255,.5);
+      border-radius: 50%;
+      transform: rotateX(65deg);
+    }
+
+    .hero-orb::after {
+      transform: rotateY(65deg);
+      border-color: rgba(56,232,255,.5);
+    }
+
+    .orb-core {
+      position: absolute;
+      inset: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #d8ffff, #38b9ff 35%, #6743c7 75%);
+      box-shadow: 0 0 65px var(--cyan);
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-25px) rotate(8deg); }
+    }
+
+    .section {
+      padding: 110px 0;
+    }
+
+    .section-title {
+      font-size: clamp(34px, 5vw, 55px);
+      line-height: 1.2;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+
+    .section-copy {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .feature-card {
+      padding: 32px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #121d31, #0a1020);
+      transition: .3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(56,232,255,.4);
+    }
+
+    .feature-icon {
+      font-size: 34px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 12px;
+      font-size: 21px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 45px;
+    }
+
+    .product-section {
+      background:
+        radial-gradient(ellipse at 90% 40%, rgba(108,77,220,.15), transparent 45%),
+        #0b1120;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .jessy-label {
+      color: var(--cyan);
+      font-weight: 900;
+      letter-spacing: 3px;
+      font-size: 13px;
+    }
+
+    .chat-card {
+      padding: 25px;
+      border-radius: 22px;
+      border: 1px solid rgba(56,232,255,.2);
+      background: rgba(17,28,49,.85);
+      box-shadow: 0 20px 80px rgba(0,0,0,.3);
+    }
+
+    .chat-header {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .chat-message {
+      padding: 15px;
+      margin-top: 18px;
+      border-radius: 14px;
+      background: #1b2940;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .chat-message.user-message {
+      background: linear-gradient(100deg, #153c55, #25224b);
+      color: white;
+      margin-left: 35px;
+    }
+
+    .founder-section {
+      background: #090f1c;
+    }
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .founder-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(140deg, #131e32, #0c1323);
+    }
+
+    .founder-photo {
+      width: 145px;
+      height: 165px;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 18px;
+      border: 2px solid var(--cyan);
+      background: white;
+      flex-shrink: 0;
+    }
+
+    .founder-placeholder {
+      width: 110px;
+      height: 110px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--cyan);
+      background: #17243b;
+      border: 1px solid var(--purple);
+    }
+
+    .founder-card h3 {
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .founder-role {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .founder-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .contact-section {
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, rgba(56,232,255,.09), transparent 60%);
+    }
+
+    .contact-section .section-copy {
+      margin: 0 auto 30px;
+    }
+
+    .contact-section .button {
+      margin: 0 auto;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 5%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer .brand {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin: 15px 0;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    @media (max-width: 850px) {
+      .hero-orb {
+        opacity: .25;
+        right: -100px;
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .founder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .header-inner {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .navigation {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        background: #0b1221;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .navigation.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 650px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+
+      .hero-orb {
+        width: 220px;
+        height: 220px;
+        top: 10%;
+      }
+
+      .orb-core {
+        inset: 70px;
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .about-grid,
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .founder-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .founder-photo {
+        width: 150px;
+        height: 165px;
+      }
+
+      .button-group {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header class="header"><a class="logo" href="#home">UBINTZE<span>TECH</span></a><button class="menu" id="menu" aria-label="Toggle navigation">☰</button><nav id="nav"><a href="#about">About</a><a href="#products">Products</a><a href="#founder">Founder</a><a href="#contact" class="nav-cta">Contact</a></nav></header>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#home" class="brand">UBINTZE<span>TECH</span></a>
+
+    <button class="menu-toggle" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">
+      ☰
+    </button>
+
+    <nav class="navigation" id="nav">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#founder">Leadership</a>
+      <a href="#contact" class="nav-cta">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-<section class="hero" id="home"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-content"><p class="eyebrow">INDEPENDENT TECHNOLOGY BRAND</p><h1>BUILD BEYOND<br><span>THE EXPECTED.</span></h1><p class="lead">Ideas into intelligent experiences. We explore practical technology, AI and digital products designed to move possibilities forward.</p><div class="actions"><a class="button primary" href="#products">Explore JESSY AI</a><a class="button secondary" href="#about">Discover UBINTZE</a></div><div class="hero-foot">THINK DIFFERENTLY&nbsp; / &nbsp;BUILD BOLDLY&nbsp; / &nbsp;KEEP EVOLVING</div></div><div class="hero-mark"><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="core">U<span>✦</span></div><p>TECHNOLOGY<br>WITHOUT LIMITS</p></div></section>
-<section class="section about" id="about"><p class="eyebrow">01 — WHO WE ARE</p><h2>Technology starts<br>with <span>a bold idea.</span></h2><p class="section-copy">UBINTZE TECH is an emerging technology brand focused on experimenting, learning and building digital experiences. Our goal is to turn ambitious ideas into useful products through creativity, engineering and continuous improvement.</p></section>
-<section class="section product" id="products"><div><p class="eyebrow">02 — OUR PROJECT</p><h2>Meet <span>JESSY AI.</span></h2><p class="section-copy">JESSY AI is a conversational assistant project built around local AI technology. It brings together a web-based chat experience and an Ollama-powered language model, with room to grow into voice and multilingual capabilities.</p><a class="button primary" href="#contact">Get in touch</a></div><div class="chat-card"><div class="chat-top"><i></i><i></i><i></i><b>JESSY AI</b></div><div class="chat-body"><div class="bubble bot">Hello! I'm JESSY AI. What would you like to explore today?</div><div class="bubble user">Let's build something useful.</div><div class="bubble bot">Great ideas begin with a first step. ✨</div></div><div class="chat-input">Message JESSY AI <span>➤</span></div></div></section>
-<section class="section founder" id="founder"><p class="eyebrow">03 — THE BUILDER</p><h2>Built with curiosity.<br><span>Driven by ambition.</span></h2><div class="founder-card"><div class="avatar">TG</div><div><h3>TEJAS GOWDA</h3><p>Founder · UBINTZE TECH</p><p class="section-copy">Building, experimenting and learning at the intersection of software and artificial intelligence.</p></div></div></section>
-<section class="contact" id="contact"><p class="eyebrow">04 — START A CONVERSATION</p><h2>Have an idea?<br><span>Let's build it.</span></h2><p>For project enquiries and collaboration, reach out.</p><a class="button primary" href="mailto:hello@ubintzetech.com">Contact UBINTZE TECH</a><small>Before publishing, replace this placeholder email with your real contact email.</small></section>
-</main><footer><a class="logo" href="#home">UBINTZE<span>TECH</span></a><p>© <span id="year"></span> UBINTZE TECH. Built beyond the expected.</p></footer><script src="script.js"></script>
-</body></html>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-orb">
+      <div class="orb-core"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+        <p class="eyebrow">INNOVATION · TECHNOLOGY · FUTURE</p>
+
+        <h1>
+          BUILD BEYOND<br>
+          <span class="gradient-text">THE EXPECTED.</span>
+        </h1>
+
+        <p class="hero-description">
+          Ideas into intelligent experiences. We explore technology,
+          artificial intelligence and digital products designed to
+          move possibilities forward.
+        </p>
+
+        <div class="button-group">
+          <a class="button button-primary" href="https://jesssy-ai.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Explore JESSY AI ↗
+          </a>
+
+          <a class="button button-secondary" href="#about">
+            Discover Our Vision
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <p class="eyebrow">01 — WHO WE ARE</p>
+
+      <div class="about-grid">
+        <div>
+          <h2 class="section-title">
+            Technology starts<br>
+            with <span class="gradient-text">a bold idea.</span>
+          </h2>
+
+          <p class="section-copy">
+            UBINTZE TECHNOLOGIES is an emerging technology organization
+            focused on experimenting, learning and building digital
+            experiences. Our goal is to turn ambitious ideas into
+            useful products through creativity, engineering and
+            continuous improvement.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✦</div>
+          <h3>Our Vision</h3>
+          <p>
+            To explore the possibilities of technology and create
+            meaningful digital experiences that help people learn,
+            build and innovate.
+          </p>
+        </div>
+      </div>
+
+      <div class="features">
+        <article class="feature-card">
+          <div class="feature-icon">⌘</div>
+          <h3>Technology</h3>
+          <p>Exploring modern tools, software and digital solutions.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">◈</div>
+          <h3>Artificial Intelligence</h3>
+          <p>Building and experimenting with intelligent applications.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">↗</div>
+          <h3>Innovation</h3>
+          <p>Turning ideas into practical digital experiences.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section product-section" id="products">
+    <div class="container">
+      <div class="product-grid">
+
+        <div>
+          <p class="eyebrow">02 — FLAGSHIP PROJECT</p>
+
+          <p class="jessy-label">UBINTZE TECHNOLOGIES PRESENTS</p>
+
+          <h2 class="section-title">
+            Meet <span class="gradient-text">JESSY AI.</span>
+          </h2>
+
+          <p class="section-copy">
+            JESSY AI is an intelligent conversational assistant
+            developed as a UBINTZE TECHNOLOGIES product. Explore
+            learning, coding, technology, creativity and multilingual
+            conversations through one AI-powered experience.
+          </p>
+
+          <div class="button-group">
+            <a class="button button-primary"
+               href="https://jesssy-ai.vercel.app/"
+               target="_blank"
+               rel="noopener noreferrer">
+              Launch JESSY AI ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="chat-card">
+          <div class="chat-header">✦ JESSY AI — INTELLIGENT ASSISTANT</div>
+
+          <div class="chat-message">
+            Hello! I'm JESSY AI. What would you like to explore today?
+          </div>
+
+          <div class="chat-message user-message">
+            Let's build something extraordinary.
+          </div>
+
+          <div class="chat-message">
+            Great ideas begin with a first step. Let's create something useful! ✨
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="section founder-section" id="founder">
+    <div class="container">
+      <p class="eyebrow">03 — OUR LEADERSHIP</p>
+
+      <h2 class="section-title">
+        Built with curiosity.<br>
+        <span class="gradient-text">Driven by ambition.</span>
+      </h2>
+
+      <p class="section-copy">
+        The people behind the vision of UBINTZE TECHNOLOGIES.
+      </p>
+
+      <div class="founder-grid">
+
+        <article class="founder-card">
+          <img
+            class="founder-photo"
+            src="tejas-gowda.jpg"
+            alt="Portrait of TEJAS GOWDA C., Founder of UBINTZE TECHNOLOGIES"
+            loading="lazy"
+          >
+
+          <div>
+            <h3>TEJAS GOWDA C.</h3>
+            <p class="founder-role">FOUNDER</p>
+            <p class="founder-description">
+              Building, experimenting and learning at the
+              intersection of software and artificial intelligence.
+            </p>
+          </div>
+        </article>
+
+        <article class="founder-card">
+          <div class="founder-placeholder" aria-hidden="true">BL</div>
+
+          <div>
+            <h3>BINDHUSHREE L.</h3>
+            <p class="founder-role">CO-FOUNDER</p>
+            <p class="founder-description">
+              Part of the leadership team contributing to the
+              vision and growth of UBINTZE TECHNOLOGIES.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <p class="eyebrow">04 — START A CONVERSATION</p>
+
+      <h2 class="section-title">
+        Have an idea?<br>
+        <span class="gradient-text">Let's build it.</span>
+      </h2>
+
+      <p class="section-copy">
+        Interested in technology, AI projects or collaboration?
+        Connect with UBINTZE TECHNOLOGIES.
+      </p>
+
+      <a class="button button-primary"
+         href="mailto:hello@ubintzetech.com">
+        Contact UBINTZE TECHNOLOGIES ↗
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <a class="brand" href="#home">UBINTZE<span>TECH</span></a>
+
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#founder">Leadership</a>
+    <a href="https://jesssy-ai.vercel.app/" target="_blank" rel="noopener noreferrer">JESSY AI</a>
+  </div>
+
+  <p>
+    © <span id="year"></span> UBINTZE TECHNOLOGIES.
+    Built Beyond the Expected.
+  </p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+  // Mobile navigation
+  const menuButton = document.getElementById("menu");
+  const navigation = document.getElementById("nav");
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.textContent = isOpen ? "✕" : "☰";
+  });
+
+  navigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    });
+  });
+
+  // Automatic copyright year
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
