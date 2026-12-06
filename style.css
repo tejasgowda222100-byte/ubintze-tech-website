@@ -1266,3 +1266,143 @@ body.light-theme .message.user .message-avatar {
     transition-duration: .01ms !important;
   }
 }
+  /* ==========================================
+   JESSY AI V5 - UI ENHANCEMENTS
+========================================== */
+
+/* Better scrolling */
+.messages-area,
+.history-area,
+.search-results {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 232, 255, .25) transparent;
+}
+
+.messages-area::-webkit-scrollbar,
+.history-area::-webkit-scrollbar,
+.search-results::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages-area::-webkit-scrollbar-thumb,
+.history-area::-webkit-scrollbar-thumb,
+.search-results::-webkit-scrollbar-thumb {
+  background: rgba(56, 232, 255, .25);
+  border-radius: 20px;
+}
+
+/* Better message appearance */
+.message {
+  animation: messageAppear .25s ease both;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Code block improvements */
+.message-text pre {
+  position: relative;
+  max-width: 100%;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.message-text pre code {
+  display: block;
+  min-width: max-content;
+  line-height: 1.7;
+}
+
+/* Message action improvements */
+.message-actions {
+  flex-wrap: wrap;
+}
+
+.message-actions button {
+  transition: .2s ease;
+}
+
+.message-actions button:active {
+  transform: scale(.96);
+}
+
+/* Active web search */
+.tool-button[aria-pressed="true"] {
+  color: var(--cyan);
+  background: rgba(56, 232, 255, .12);
+  border-color: var(--cyan);
+}
+
+/* Disabled send button */
+.send-button:disabled {
+  filter: grayscale(.5);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Search dialog positioning */
+.search-dialog:not([open]) {
+  display: none;
+}
+
+.search-dialog[open] {
+  animation: dialogAppear .2s ease;
+}
+
+@keyframes dialogAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Better keyboard accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Light theme improvements */
+body.light-theme .sidebar-footer,
+body.light-theme .app-footer {
+  color: #66748c;
+}
+
+body.light-theme .history-item:hover,
+body.light-theme .history-item.active {
+  background: #dfe8f4;
+}
+
+body.light-theme .tool-button {
+  color: #52627b;
+}
+
+/* Mobile keyboard and viewport support */
+@media (max-width: 680px) {
+  .chat-workspace {
+    min-height: 0;
+  }
+
+  .composer-area {
+    flex-shrink: 0;
+  }
+
+  .messages-area {
+    overscroll-behavior: contain;
+  }
+}
